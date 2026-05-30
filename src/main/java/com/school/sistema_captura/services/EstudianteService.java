@@ -28,22 +28,27 @@ public class EstudianteService {
         return estudianteRepository.findById(id);
     }
 
+    @Transactional(readOnly = true)
     public List<Estudiante> getAllByTurnoMatutino(){
         return estudianteRepository.getAllByTurnoId(1);
     }
 
+    @Transactional(readOnly = true)
     public List<Estudiante> getAllByTurnoVespertino(){
         return estudianteRepository.getAllByTurnoId(2);
     }
+
+    @Transactional(readOnly = true)
     public List<Estudiante> getAllByTurnoDiurno(){
         return estudianteRepository.getAllByTurnoId(3);
     }
-  @Transactional()
+
+    @Transactional()
     public Estudiante createEstudiante(Estudiante estudiante){
         return estudianteRepository.save(estudiante);
     }
 
-  @Transactional()
+    @Transactional()
     public Estudiante updateEstudiante(Long id, Estudiante estudiante){
         Estudiante estudianteToUpdate = estudianteRepository.findById(id).get();
 

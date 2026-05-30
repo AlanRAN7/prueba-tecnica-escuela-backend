@@ -42,7 +42,6 @@ public class Materia {
     private String email;
 
     @Column(name = "telefono_maestro", unique = true)
-    @Email(message = "Debe de ser un email válido")
     private String telefono_maestro;
 
     @Column(name = "status", unique = true)

@@ -5,6 +5,7 @@ import com.school.sistema_captura.models.Materia;
 import com.school.sistema_captura.repository.EstudianteRepository;
 import com.school.sistema_captura.repository.MateriaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,18 +19,22 @@ public class MateriaService {
         this.materiaRepository = materiaRepository;
     }
 
+    @Transactional(readOnly = true)
     public List<Materia> getAllMaterias(){
         return materiaRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
     public Optional<Materia> getMateriaById(Long id){
         return materiaRepository.findById(id);
     }
 
+    @Transactional()
     public Materia createMateria(Materia materia){
         return materiaRepository.save(materia);
     }
 
+    @Transactional()
     public Materia updateMateria(Long id, Materia materia){
         Materia materiaToUpdate = materiaRepository.findById(id).get();
 
@@ -44,6 +49,7 @@ public class MateriaService {
         return materiaRepository.save(materiaToUpdate);
     }
 
+    @Transactional()
     public void deleteMateriaById(Long id){
         materiaRepository.deleteById(id);
     }
